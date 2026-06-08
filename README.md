@@ -46,9 +46,28 @@ template, uma propriedade ou um filtro de Base.
 | `Templates/` | O **schema**. 25 templates, um por tipo de nota (Tarefas, Projetos, Decisões, Filmes, Livros, Treinos, Pessoas…). Cada um define as propriedades que alimentam as Bases. |
 | `Bases/` | As **visões**. Arquivos `.base` com filtros, agrupamentos e ordenações sobre as propriedades. |
 | `Categorias/` | Notas-âncora de cada categoria. Servem de alvo para os links `[[Categoria]]` no frontmatter. |
-| `.obsidian/` | Configuração do Obsidian: stack de plugins e tipos de propriedade. Sem dados locais (`workspace`, `graph`, `hotkeys` ficam de fora). |
-| `*.md` na raiz | Notas de **exemplo fictícias** (`Projeto Exemplo`, `Tarefa Exemplo`, `Pessoa Exemplo`) e as notas de **status** do workflow, só para as Bases renderizarem algo. |
+| `*.md` na raiz | Notas de **exemplo fictícias** (`Projeto Exemplo`, `Tarefa Exemplo`, `Pessoa Exemplo`), só para as Bases renderizarem algo. |
 | `References/` | Coisas do mundo (filmes, livros, podcasts…). Aqui só um `Filme Exemplo` fictício. |
+
+## Plugins que eu uso
+
+Não incluí a pasta `.obsidian/` (configuração local da minha máquina). Em vez
+disso, aqui está a lista de plugins — **instale você mesmo** pelo Obsidian
+(Configurações → Plugins community / Plugins core).
+
+**Core (nativos do Obsidian):** os essenciais para essa estrutura funcionar são
+`Bases`, `Properties` (propriedades), `Templates`, `Daily notes` e o
+`Zettelkasten prefixer`. Uso também os de sempre: busca global, switcher,
+graph, backlinks, outgoing links, canvas, tag pane, bookmarks, outline,
+note composer, file recovery e sync.
+
+**Community (instalar pela loja):**
+
+| Plugin | Para quê |
+| --- | --- |
+| [Templater](https://github.com/SilentVoid13/Templater) (`templater-obsidian`) | Templates dinâmicos (datas automáticas, lógica) além dos templates nativos. |
+| [Calendar](https://github.com/liamcain/obsidian-calendar-plugin) (`calendar`) | Navegação por daily/weekly notes num calendário. |
+| [Pexels Banner](https://github.com/jparkerweb/pexels-banner) (`pexels-banner`) | Banners de capa nas notas. |
 
 ## Automações (skills)
 
