@@ -17,8 +17,11 @@ templates, as Bases, as categorias e as automações.
 
 Três regras sustentam tudo:
 
-1. **As notas vivem na raiz do vault.** Não há pastas por assunto. Uma nota de
-   tarefa, um filme e uma pessoa ficam lado a lado no mesmo diretório.
+1. **As notas vivem na raiz do vault.** Não há pastas por assunto. Uma tarefa,
+   um projeto e uma pessoa ficam lado a lado no mesmo diretório. A única exceção
+   é `References/`, para coisas que existem no mundo independentemente de mim
+   (filmes, livros, podcasts, vídeos, artigos) — e mesmo lá a organização real
+   continua sendo por propriedades, não por subpastas.
 2. **A organização é por propriedades, não por lugar.** Cada nota carrega um
    frontmatter (YAML) com propriedades como `categorias`, `status`, `prazo`,
    `projetos`, `frentes`, `origem`. *Onde* a nota está não importa; o que
@@ -43,15 +46,22 @@ template, uma propriedade ou um filtro de Base.
 | `Templates/` | O **schema**. 25 templates, um por tipo de nota (Tarefas, Projetos, Decisões, Filmes, Livros, Treinos, Pessoas…). Cada um define as propriedades que alimentam as Bases. |
 | `Bases/` | As **visões**. Arquivos `.base` com filtros, agrupamentos e ordenações sobre as propriedades. |
 | `Categorias/` | Notas-âncora de cada categoria. Servem de alvo para os links `[[Categoria]]` no frontmatter. |
-| `.claude/skills/` | **Automações** (ver abaixo). |
 | `.obsidian/` | Configuração do Obsidian: stack de plugins e tipos de propriedade. Sem dados locais (`workspace`, `graph`, `hotkeys` ficam de fora). |
-| `*.md` na raiz | Notas de **exemplo fictícias** (`Projeto Exemplo`, `Tarefa Exemplo`, `Pessoa Exemplo`, `Filme Exemplo`) e as notas de **status** do workflow, só para as Bases renderizarem algo. |
+| `*.md` na raiz | Notas de **exemplo fictícias** (`Projeto Exemplo`, `Tarefa Exemplo`, `Pessoa Exemplo`) e as notas de **status** do workflow, só para as Bases renderizarem algo. |
+| `References/` | Coisas do mundo (filmes, livros, podcasts…). Aqui só um `Filme Exemplo` fictício. |
 
 ## Automações (skills)
 
 O vault é alimentado por skills do [Claude Code](https://claude.com/claude-code)
-que cuidam da ingestão de dados. Elas estão aqui sanitizadas e servem de
-referência de como conectar fontes externas a um vault baseado em propriedades:
+que cuidam da ingestão de dados — elas conectam fontes externas (filmes,
+treinos, podcasts, e-mails, reuniões) ao vault, sempre criando notas a partir
+dos templates e preenchendo as propriedades que as Bases consomem.
+
+> **O código das skills não está neste repositório.** Removi de propósito: ele
+> é cheio de detalhe específico do meu ambiente (caminhos, contas, integrações)
+> e não é a parte que importa para você. A ideia aqui é só **mostrar o que dá
+> para automatizar** num vault baseado em propriedades e te inspirar a montar
+> as suas. Abaixo, o que cada uma faz:
 
 | Skill | O que faz |
 | --- | --- |
@@ -66,8 +76,8 @@ referência de como conectar fontes externas a um vault baseado em propriedades:
 | `autocommit-vault` | Backup automático do vault, separando dados de estrutura. |
 | `obsidian-cli` | Interage com o vault pelo terminal. |
 
-As skills usam caminhos como `/path/to/your-vault` e usuário `your-username` —
-ajuste para o seu ambiente. Segredos (API keys) vivem num `.env` local que
+O princípio comum: toda skill é só **uma ponte de uma fonte externa para uma
+nota baseada em template**. Segredos (API keys) vivem num `.env` local que
 **nunca** é versionado; veja `.env-example`.
 
 ## Como usar como ponto de partida
@@ -76,14 +86,15 @@ ajuste para o seu ambiente. Segredos (API keys) vivem num `.env` local que
 2. Copie `Templates/`, `Bases/` e `Categorias/` para ele.
 3. Ative os plugins de **Templates** e **Bases** (core do Obsidian).
 4. Crie suas notas a partir dos templates e deixe as Bases organizarem.
-5. (Opcional) Adapte as skills em `.claude/skills/` ao seu setup.
+5. (Opcional) Inspire-se na lista de skills acima para automatizar a ingestão
+   das suas próprias fontes.
 
 ## O que NÃO está aqui (de propósito)
 
 Todo o conteúdo pessoal foi deixado de fora: notas reais, anexos, exames,
 histórico de saúde, dados de pessoas, decisões de trabalho, o `.env` com
-credenciais e o histórico de commits do vault original. Este repo nasceu limpo,
-do zero.
+credenciais, o **código das skills** e o histórico de commits do vault
+original. Este repo nasceu limpo, do zero.
 
 ## Licença
 
