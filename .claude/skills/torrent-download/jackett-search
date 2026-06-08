@@ -1,0 +1,81 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+IMDB_ID="${1:-}"
+if [[ -z "$IMDB_ID" ]]; then
+  echo "erro: imdbid obrigatório (ex: tt0114814)" >&2
+  exit 1
+fi
+
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+ENV_FILE="$SCRIPT_DIR/../../../.env"
+
+if [[ ! -f "$ENV_FILE" ]]; then
+  echo "erro: .env não encontrado em $ENV_FILE" >&2
+  exit 1
+fi
+
+export $(grep -v '^#' "$ENV_FILE" | xargs)
+
+if [[ -z "${JACKETT_API_KEY:-}" ]]; then
+  echo "erro: JACKETT_API_KEY não definida no .env" >&2
+  exit 1
+fi
+
+TMPFILE=$(mktemp /tmp/jackett-XXXXXX.xml)
+trap 'rm -f "$TMPFILE"' EXIT
+
+HTTP_CODE=$(curl -s -o "$TMPFILE" -w "%{http_code}" \
+  --max-time 30 --retry 2 --retry-delay 2 \
+  "http://localhost:9117/api/v2.0/indexers/all/results/torznab/api?apikey=$JACKETT_API_KEY&t=search&imdbid=$IMDB_ID")
+
+if [[ "$HTTP_CODE" != "200" ]]; then
+  echo "erro: Jackett retornou HTTP $HTTP_CODE (está rodando na porta 9117?)" >&2
+  exit 1
+fi
+
+python3 - "$TMPFILE" <<'EOF'
+import sys, xml.etree.ElementTree as ET
+
+ns = {'torznab': 'http://torznab.com/schemas/2015/feed'}
+
+try:
+    tree = ET.parse(sys.argv[1])
+except ET.ParseError as e:
+    print(f"erro: resposta XML inválida — {e}", file=sys.stderr)
+    sys.exit(1)
+
+root = tree.getroot()
+channel = root.find('channel')
+if channel is None:
+    print("erro: resposta inesperada da API (sem <channel>)", file=sys.stderr)
+    sys.exit(1)
+
+best_magnet = None
+best_seeders = 0
+
+for item in channel.findall('item'):
+    seeders_el = item.find("torznab:attr[@name='seeders']", ns)
+    seeders = int(seeders_el.get('value', 0)) if seeders_el is not None else 0
+
+    magnet_el = item.find("torznab:attr[@name='magneturl']", ns)
+    magnet = magnet_el.get('value', '').strip() if magnet_el is not None else ''
+
+    if not magnet:
+        enc = item.find('enclosure')
+        url = enc.get('url', '') if enc is not None else ''
+        magnet = url if url.startswith('magnet:') else ''
+
+    if magnet and seeders > best_seeders:
+        best_seeders = seeders
+        best_magnet = magnet
+
+if not best_magnet:
+    print("erro: nenhum resultado com magnetUrl encontrado para esse imdbid", file=sys.stderr)
+    sys.exit(1)
+
+if best_seeders == 0:
+    print("aviso: todos os resultados têm 0 seeders", file=sys.stderr)
+
+print(best_magnet)
+EOF

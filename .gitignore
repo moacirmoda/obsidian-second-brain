@@ -1,0 +1,19 @@
+# Credenciais e segredos
+.env
+*.env.local
+
+# Obsidian — arquivos locais que não devem ser versionados
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/cache
+.trash/
+
+# macOS
+.DS_Store
+.AppleDouble
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/

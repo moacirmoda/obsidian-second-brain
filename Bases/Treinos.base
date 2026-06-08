@@ -1,0 +1,24 @@
+filters:
+  and:
+    - categorias == ["[[Treinos]]"]
+views:
+  - type: table
+    name: Tabela
+    order:
+      - data
+      - tipo
+      - duração
+      - frequência máxima
+      - frequência média
+      - file.name
+    sort:
+      - property: data
+        direction: DESC
+      - property: frequência máxima
+        direction: DESC
+      - property: frequência média
+        direction: ASC
+    columnSize:
+      note.duração: 84
+      note.frequência máxima: 125
+      note.frequência média: 163

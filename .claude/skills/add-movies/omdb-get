@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Usage: omdb-get ttXXXXXXX
+set -euo pipefail
+source <(grep OMDB_API_KEY /path/to/your-vault/.env)
+
+curl -s "https://www.omdbapi.com/?i=${1}&plot=short&apikey=${OMDB_API_KEY}" \
+  | python3 -c "
+import sys, json
+d = json.load(sys.stdin)
+if d.get('Response') == 'False':
+    print('NOT_FOUND: ' + d.get('Error', ''))
+else:
+    for k in ['Title','Year','Genre','Director','Actors','imdbRating','Country','Language','Poster']:
+        print(k + '=' + str(d.get(k, 'N/A')))
+"

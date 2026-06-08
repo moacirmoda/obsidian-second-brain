@@ -1,0 +1,5 @@
+---
+origem:
+categorias:
+  - "[[Curiosidades]]"
+---

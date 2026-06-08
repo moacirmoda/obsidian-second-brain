@@ -1,0 +1,58 @@
+filters:
+  and:
+    - categorias == ["[[Livros]]"]
+    - '!file.name.contains("Template")'
+views:
+  - type: table
+    name: Para ler / lendo
+    filters:
+      or:
+        - status == link("0-aguardando início")
+        - status == link("1-em andamento")
+        - status == link("4-paralisado")
+    order:
+      - file.name
+      - autores
+      - formato
+      - idioma
+      - segmentos
+      - ano de publicação
+      - ISBN
+      - indicado por
+      - data de adição
+    sort:
+      - property: data de adição
+        direction: DESC
+  - type: cards
+    name: Finalizados
+    filters:
+      and:
+        - status == link("8-finalizado")
+    order:
+      - file.name
+      - autores
+      - nota
+      - formato
+      - idioma
+      - segmentos
+      - ano de publicação
+      - ISBN
+      - data de término
+    sort:
+      - property: data de término
+        direction: DESC
+    image: note.capa
+    imageFit: contain
+  - type: table
+    name: Abandonados
+    filters:
+      and:
+        - status == link("7-abandonado")
+    order:
+      - file.name
+      - autores
+      - formato
+      - idioma
+      - segmentos
+      - data de término
+      - nota

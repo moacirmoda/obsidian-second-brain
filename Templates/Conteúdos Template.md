@@ -1,0 +1,5 @@
+---
+categorias:
+  - "[[Conteúdos]]"
+tipo:
+---

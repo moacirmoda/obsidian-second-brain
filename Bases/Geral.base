@@ -1,0 +1,82 @@
+filters:
+  and:
+    - '!file.name.contains("Template")'
+    - categorias.containsAny(link("Projetos"), link("Acompanhamentos"), link("Decisões"), link("Frentes"), link("Tarefas"), link("Compras"), link("Manutenções"))
+    - '!status.containsAny(link("8-finalizado"), link("7-abandonado"))'
+views:
+  - type: table
+    name: Tabela
+    filters:
+      and:
+        - '!categorias.contains(link("Tarefas"))'
+    groupBy:
+      property: origem
+      direction: DESC
+    order:
+      - file.name
+      - categorias
+      - status
+      - prazo
+      - origem
+      - pessoas
+    sort:
+      - property: categorias
+        direction: ASC
+      - property: status
+        direction: ASC
+      - property: prazo
+        direction: ASC
+    columnSize:
+      file.name: 566
+      note.categorias: 160
+  - type: table
+    name: Frente "Exemplo de Frente"
+    filters:
+      and:
+        - frentes.containsAny(link("Exemplo de Frente"))
+  - type: table
+    name: Pessoal
+    filters:
+      and:
+        - origem.containsAny(link("Pessoal"), link("Família"))
+    groupBy:
+      property: status
+      direction: ASC
+    order:
+      - file.name
+      - status
+      - categorias
+      - prazo
+      - projeto
+      - frentes
+    sort:
+      - property: prazo
+        direction: DESC
+      - property: categorias
+        direction: ASC
+    columnSize:
+      file.name: 365
+  - type: table
+    name: Exemplo de Origem
+    filters:
+      and:
+        - origem.containsAny(link("Exemplo de Origem"))
+    groupBy:
+      property: status
+      direction: ASC
+    order:
+      - file.name
+      - status
+      - categorias
+      - prazo
+      - projeto
+      - frentes
+    sort:
+      - property: status
+        direction: ASC
+      - property: categorias
+        direction: ASC
+      - property: prazo
+        direction: ASC
+    columnSize:
+      file.name: 365

@@ -1,0 +1,10 @@
+filters:
+  and:
+    - categorias == ["[[Weeklies]]"]
+    - '!file.name.contains("Template")'
+views:
+  - type: table
+    name: Tabela
+    sort:
+      - property: file.name
+        direction: DESC

@@ -1,0 +1,38 @@
+filters:
+  and:
+    - '!file.name.contains("Template")'
+    - categorias.containsAny(link("Tarefas"))
+views:
+  - type: table
+    name: Tarefas
+    filters:
+      and:
+        - '!status.containsAny(link("8-finalizado"), link("7-abandonado"))'
+    groupBy:
+      property: origem
+      direction: DESC
+    order:
+      - file.name
+      - status
+      - prazo
+      - origem
+      - projeto
+      - frentes
+      - curiosidades
+    sort:
+      - property: status
+        direction: ASC
+      - property: prazo
+        direction: ASC
+      - property: origem
+        direction: DESC
+    columnSize:
+      file.name: 475
+      note.status: 172
+      note.projeto: 238
+      note.frentes: 188
+  - type: table
+    name: Frente "Exemplo de Frente"
+    filters:
+      and:
+        - frentes.containsAny(link("Exemplo de Frente"))

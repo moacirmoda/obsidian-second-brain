@@ -1,0 +1,4 @@
+---
+tags: 
+  - nota-fiscal
+---

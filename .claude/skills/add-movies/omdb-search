@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# Usage: omdb-search "Title" [year]
+set -euo pipefail
+source <(grep OMDB_API_KEY /path/to/your-vault/.env)
+
+TITLE=$(echo "$1" | sed 's/ /+/g')
+YEAR=${2:+&y=$2}
+
+curl -s "https://www.omdbapi.com/?s=${TITLE}&type=movie&apikey=${OMDB_API_KEY}${YEAR}" \
+  | python3 -c "
+import sys, json
+d = json.load(sys.stdin)
+if d.get('Response') == 'False':
+    print('NOT_FOUND: ' + d.get('Error', ''))
+else:
+    for r in d.get('Search', []):
+        print(r['imdbID'] + '\t' + r['Title'] + '\t' + r['Year'])
+"

@@ -1,0 +1,37 @@
+filters:
+  and:
+    - categorias == ["[[Filmes]]"]
+    - '!file.name.contains("Template")'
+views:
+  - type: cards
+    name: Wishlist
+    filters:
+      and:
+        - status == link("0-aguardando início")
+    order:
+      - file.name
+      - ano de lançamento
+      - nota no IMDB
+      - país
+    sort:
+      - property: nota no IMDB
+        direction: DESC
+    image: note.capa
+    imageFit: contain
+  - type: cards
+    name: Assistidos
+    filters:
+      and:
+        - nota == 5
+    order:
+      - file.name
+      - ano de lançamento
+      - nota no IMDB
+      - país
+      - nota
+      - data de término
+    sort:
+      - property: data de término
+        direction: DESC
+    image: note.capa
+    imageFit: contain

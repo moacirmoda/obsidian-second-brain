@@ -1,0 +1,17 @@
+filters:
+  and:
+    - '!file.name.contains("Template")'
+    - categorias.containsAny(link("Pessoas"))
+views:
+  - type: table
+    name: Tabela
+    order:
+      - file.name
+      - last contact
+    sort:
+      - property: last contact
+        direction: DESC
+    columnSize:
+      file.name: 208
+  - type: table
+    name: Visualizaçao padrão

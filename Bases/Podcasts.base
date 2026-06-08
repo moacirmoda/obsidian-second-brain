@@ -1,0 +1,24 @@
+filters:
+  and:
+    - categorias == ["[[Conteúdos]]"]
+    - tipo == link("Episódios de Podcast")
+    - '!file.name.contains("template")'
+views:
+  - type: table
+    name: Tabela
+    order:
+      - file.name
+      - nota
+      - data de publicação
+      - data de término
+      - convidados
+      - podcast
+    sort:
+      - property: data de término
+        direction: DESC
+      - property: nota
+        direction: DESC
+    columnSize:
+      file.name: 390
+      note.nota: 105
+      note.podcast: 189

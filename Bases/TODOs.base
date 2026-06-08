@@ -1,0 +1,9 @@
+filters:
+  and:
+    - file.tags.contains("todo")
+views:
+  - type: table
+    name: Tabela
+    filters:
+      and:
+        - '!file.name.contains("Template")'
