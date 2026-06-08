@@ -47,7 +47,7 @@ template, uma propriedade ou um filtro de Base.
 | `Bases/` | As **visões**. Arquivos `.base` com filtros, agrupamentos e ordenações sobre as propriedades. |
 | `Categorias/` | Notas-âncora de cada categoria. Servem de alvo para os links `[[Categoria]]` no frontmatter. |
 | `*.md` na raiz | Notas de **exemplo fictícias** (`Projeto Exemplo`, `Tarefa Exemplo`, `Pessoa Exemplo`), só para as Bases renderizarem algo. |
-| `References/` | Coisas do mundo (filmes, livros, podcasts…). Aqui só um `Filme Exemplo` fictício. |
+| `References/` | Coisas do mundo (filmes, livros, podcasts, vídeos…). Exemplos reais de cada tipo, com metadados públicos e os campos pessoais em branco. |
 
 ## Plugins que eu uso
 
@@ -88,9 +88,7 @@ dos templates e preenchendo as propriedades que as Bases consomem.
 | `apple-health-import` | Importa treinos do `export.zip` do Apple Health. |
 | `spotify-podcasts` | Importa episódios de podcast ouvidos no Spotify. |
 | `tecnofit-wods` | Baixa WODs de CrossFit dos dias de check-in e funde com as notas de treino. |
-| `torrent-download` | Busca torrents por IMDB ID via Jackett e adiciona no Transmission. |
 | `yt-history` / `yt-import` | Lista e importa vídeos do YouTube com sumário e transcrição. |
-| `triagem-conteudo-email` | Tria newsletters do Gmail e gera resumo + veredito. |
 | `extrator-ata` | Extrai atas estruturadas de transcrições de reuniões. |
 | `autocommit-vault` | Backup automático do vault, separando dados de estrutura. |
 | `obsidian-cli` | Interage com o vault pelo terminal. |
